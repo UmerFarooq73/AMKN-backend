@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Deletion Request - [Your App Name]</title>
+    <style>
+      :root {
+        --primary: #4ad4a1;
+        --primary-foreground: #ffffff;
+        --secondary: #9d7eca;
+        --background: #ffffff;
+        --foreground: #1a2234;
+        --muted: #f1f8f5;
+        --muted-foreground: #6d8a7e;
+        --border: #e6f0ec;
+        --error: #ff4d4f;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        color: var(--foreground);
+        background-color: var(--background);
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      h1 {
+        color: var(--primary);
+        border-bottom: 2px solid var(--secondary);
+        padding-bottom: 10px;
+      }
+
+      form {
+        background-color: var(--muted);
+        padding: 20px;
+        border-radius: 5px;
+      }
+
+      label {
+        display: block;
+        margin-top: 10px;
+        color: var(--secondary);
+        font-weight: bold;
+      }
+
+      input[type='text'],
+      input[type='email'],
+      input[type='tel'],
+      textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        box-sizing: border-box;
+        background-color: var(--background);
+        color: var(--foreground);
+      }
+
+      textarea {
+        height: 100px;
+        resize: vertical;
+      }
+
+      button {
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 20px;
+      }
+
+      button:hover {
+        opacity: 0.9;
+      }
+
+      .error {
+        color: var(--error);
+        font-size: 0.9em;
+        margin-top: 5px;
+      }
+
+      #submitStatus {
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 4px;
+        display: none;
+        text-align: center;
+      }
+
+      #submitStatus.success {
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+      }
+
+      #submitStatus.error {
+        background-color: var(--error);
+        color: var(--primary-foreground);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --primary: #4ad4a1;
+          --primary-foreground: #ffffff;
+          --secondary: #9d7eca;
+          --background: #0c0e14;
+          --foreground: #f2f7fc;
+          --muted: #1e2a2a;
+          --muted-foreground: #a0bfb3;
+          --border: #2a3a3a;
+          --error: #ff4d4f;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Data Deletion Request</h1>
+    <form id="dataDeletionForm">
+      <p>To whom it may concern,</p>
+      <p>This notice is to inform you that I would like to have my personal data deleted from your records. My contact information is as follows:</p>
+
+      <label for="fullName">Full Legal Name:</label>
+      <input type="text" id="fullName" name="fullName" required />
+      <div class="error" id="fullNameError"></div>
+
+      <label for="address">Address:</label>
+      <textarea id="address" name="address" required></textarea>
+      <div class="error" id="addressError"></div>
+
+      <label for="phoneNumber">Phone Number:</label>
+      <input type="tel" id="phoneNumber" name="phoneNumber" required />
+      <div class="error" id="phoneNumberError"></div>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required />
+      <div class="error" id="emailError"></div>
+
+      <label for="reason">Reason for Data Deletion:</label>
+      <textarea id="reason" name="reason" required></textarea>
+      <div class="error" id="reasonError"></div>
+
+      <label for="processedData">The information that I am specifically aware of, that you process or retain, is as follows:</label>
+      <textarea id="processedData" name="processedData" required></textarea>
+      <div class="error" id="processedDataError"></div>
+
+      <p>Please respond in writing to confirm that my request has been honored.</p>
+
+      <label for="signature">Sincerely,</label>
+      <input type="text" id="signature" name="signature" placeholder="Your Name" required />
+      <div class="error" id="signatureError"></div>
+
+      <button type="submit">Submit Request</button>
+    </form>
+
+    <div id="submitStatus"></div>
+
+    <script>
+      document.getElementById('dataDeletionForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (validateForm()) {
+          submitForm();
+        }
+      });
+
+      function validateForm() {
+        let isValid = true;
+        const fields = ['fullName', 'address', 'phoneNumber', 'email', 'reason', 'processedData', 'signature'];
+
+        fields.forEach((field) => {
+          const value = document.getElementById(field).value.trim();
+          const errorElement = document.getElementById(`${field}Error`);
+
+          if (!value) {
+            errorElement.textContent = 'This field is required.';
+            isValid = false;
+          } else {
+            errorElement.textContent = '';
+            if (field === 'email' && !isValidEmail(value)) {
+              errorElement.textContent = 'Please enter a valid email address.';
+              isValid = false;
+            }
+            if (field === 'phoneNumber' && !isValidPhone(value)) {
+              errorElement.textContent = 'Please enter a valid phone number.';
+              isValid = false;
+            }
+          }
+        });
+
+        return isValid;
+      }
+
+      function isValidEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+      }
+
+      function isValidPhone(phone) {
+        const re = /^\+?[\d\s-]{10,}$/;
+        return re.test(phone);
+      }
+
+      function submitForm() {
+        const formData = new FormData(document.getElementById('dataDeletionForm'));
+        const submitStatus = document.getElementById('submitStatus');
+        const form = document.getElementById('dataDeletionForm');
+
+        fetch('/data-deletion-request', {
+          method: 'POST',
+          body: formData,
+        })
+          .then((response) => {
+            return response.json().then((data) => {
+              if (!response.ok) {
+                throw new Error(data.error || 'Unknown error');
+              }
+              return data;
+            });
+          })
+          .then((data) => {
+            form.style.display = 'none';
+            submitStatus.innerHTML = `
+        <h2>Thank You</h2>
+        <p>Your data deletion request has been successfully submitted.</p>
+        <p>We will process your request and respond in writing to the email address you provided.</p>
+        <p>If you have any questions, please don't hesitate to contact our support team.</p>
+      `;
+            submitStatus.className = 'success';
+            submitStatus.style.display = 'block';
+          })
+          .catch((error) => {
+            submitStatus.innerHTML = `
+        <h2>Submission Error</h2>
+        <p>${error.message}</p>
+      `;
+            submitStatus.className = 'error';
+            submitStatus.style.display = 'block';
+            console.error('Error:', error);
+          });
+      }
+    </script>
+  </body>
+</html>
