@@ -1,3 +1,7 @@
 node_modules
 .env
 dest
+# Firebase / Google credentials
+src/config/pro-consultant-33d54-firebase-adminsdk-e2pqb-9d12db1282.json
+src/config/*firebase*
+src/config/*adminsdk*
